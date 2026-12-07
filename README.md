@@ -182,6 +182,19 @@ Python 3.14와 [uv](https://docs.astral.sh/uv/)를 사용합니다. PyTorch는 C
 uv sync
 ```
 
-- 이미지와 학습한 가중치(`*.pt`)는 용량 때문에 저장소에 올리지 않았습니다. 이미지는 `fitness_dataset/images/`에 넣어 주세요.
-- 07의 모델 불러오기 셀은 06의 K2 체크포인트가 있어야 실행됩니다. Test 예측은 `fitness_dataset/eda_outputs/test_preds_final.csv`에 저장되어 있어, 다시 실행해도 저장된 예측을 불러옵니다.
-- 05의 VLM 분석은 OpenAI API를 씁니다. 결과는 `vlm_analysis.csv`에 저장되어 있어 다시 호출하지 않습니다. 새로 호출하려면 프로젝트 루트의 `.env`에 `OPENAI_API_KEY`를 넣으세요(`.env`는 올리지 않습니다).
+### 실행 전 준비
+- **이미지** : 용량 때문에 저장소에 올리지 않았습니다. 과제에서 받은 피트니스 이미지를 `fitness_dataset/images/`에 넣어 주세요.
+- **데이터 CSV · 결과 파일** : 팀 저장소 `sjh960912` 브랜치의 `fitness_dataset/`에 노트북이 읽는 CSV와 예측 파일이 모두 들어 있습니다. 개인 저장소에는 `fitness_dataset/`를 올리지 않았습니다.
+- **학습한 가중치(`*.pt`)** : 용량 때문에 올리지 않았습니다. 학습 결과와 예측은 CSV · npy로 저장되어 있어, 결과를 보는 데에는 필요하지 않습니다.
+- **VLM 분석(05)** : 응답이 `vlm_analysis.csv` · `vlm_pose.csv`에 저장되어 있어 API를 다시 부르지 않습니다. 새로 호출하려면 프로젝트 루트의 `.env`에 `OPENAI_API_KEY`를 넣으세요(`.env`는 올리지 않습니다).
+
+### Run All에서 멈추는 셀
+가중치(`*.pt`)가 없으면 아래 셀에서 멈춥니다. 그 뒤 셀은 하나씩 실행하면 저장된 결과를 불러옵니다.
+
+| 노트북 | 멈추는 셀 | 이유 |
+|---|---|---|
+| 04 | 시험 실행 셀 | 본 학습 가중치를 덮어쓰지 않도록 일부러 `SystemExit`로 막아 두었습니다. |
+| 04 | 재현율 계산 셀 | 베이스라인 가중치 36개로 Validation을 다시 예측합니다. |
+| 05 | 9개 모델 예측 셀 | 가중치로 Validation을 다시 예측합니다(결과는 `val_preds_final.csv`에 저장되어 있음). |
+| 06 | B2 확신 확인 셀 | label smoothing 모델의 가중치로 Validation 확률을 다시 구합니다. |
+| 07 | 모델 불러오기와 Validation 확인 셀 | K2 가중치로 Validation을 다시 예측합니다. Test 평가는 저장된 `test_preds_final.csv`를 불러옵니다. |

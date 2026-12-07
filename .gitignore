@@ -1,0 +1,24 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Environment variables
+.env
+
+# 가상환경 / 캐시
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# 데이터 / 결과물 (용량 큼)
+images/
+outputs_bgaware/
+fitness_dataset.zip

@@ -6,19 +6,29 @@ dist/
 wheels/
 *.egg-info
 
+# Environment variables (API 키)
+.env
+
 # Virtual environments
 .venv
 
-# Environment variables
-.env
+# 데이터 (이미지 원본, 다운로드 방법만 README에 안내)
+fitness_dataset/
+*.zip
 
-# 가상환경 / 캐시
-.venv/
-__pycache__/
-*.pyc
+# 분석 중 만든 큰 파일
+*.npy
+*.pt
+*.pth
+
+# 노트북 임시 파일
 .ipynb_checkpoints/
 
-# 데이터 / 결과물 (용량 큼)
-images/
-outputs_bgaware/
-fitness_dataset.zip
+# 과제와 관계없는 Oxford Pet 연습 파일
+oxford_dataset/
+Oxford_Pet*.ipynb
+
+# 개인 작업 메모 (인계 문서, Claude Code 설정)
+fitness_project_full_handoff.md
+CLAUDE.md
+fitness_handoff_1207.md
